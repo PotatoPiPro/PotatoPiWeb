@@ -112,7 +112,7 @@ const SidebarHeader = () => {
         <p
         className="font-serif italic text-secondary text-[14px] mt-3 leading-relaxed"
       >
-        I hope you can accept nature as she is.
+        To understand, is to have fun.
         </p>
 
         {/* Social Links */}

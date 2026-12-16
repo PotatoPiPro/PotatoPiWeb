@@ -12,7 +12,7 @@ const collections = [
   {
     title: "记忆——写在大三始 (2026.10)",
     href: "/pdfs/记忆——写在大三始.pdf",
-    description: "不称职的电磁辐射家。",
+    description: "二年级之梦。",
   },
   {
     title: "细节与勇气——乙巳年末回顾 (2026.02)",

@@ -1,5 +1,21 @@
 import { Paragraph } from "@/components/Paragraph";
 import { Heading } from "@/components/Heading";
+import { IconAtom, IconScanEye } from "@tabler/icons-react";
+
+const studyInterests = [
+  {
+    title: "Computer Vision",
+    icon: IconScanEye,
+    description: "Exploring computational methods for understanding images and extracting visual information.",
+    focus: "Image processing and machine learning.",
+  },
+  {
+    title: "Physics",
+    icon: IconAtom,
+    description: "Exploring the physical principles behind observation, measurement, and remote sensing.",
+    focus: "Fundamentals of remote sensing physics.",
+  },
+];
 
 export default function About() {
   return (
@@ -9,16 +25,33 @@ export default function About() {
       <section className="mt-14">
         <Heading
           as="h2"
-          className="font-black text-xl md:text-xl lg:text-xl"
+          className="font-black text-xl md:text-xl lg:text-xl border-b border-neutral-200 pb-3"
         >
           Study Interests
         </Heading>
 
-        <Paragraph className="mt-4">
-          Computer Vision
-          <br />
-          Physics
-        </Paragraph>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          {studyInterests.map(({ title, icon: Icon, description, focus }) => (
+            <article
+              key={title}
+              className="flex flex-col rounded-xl border border-neutral-200 bg-neutral-50/60 p-5"
+            >
+              <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-sky-200 bg-sky-50 text-sky-700">
+                <Icon size={23} stroke={1.8} aria-hidden="true" />
+              </div>
+
+              <h3 className="mt-4 text-base font-bold text-primary">{title}</h3>
+              <Paragraph className="mb-5 mt-2 flex-1 leading-relaxed">
+                {description}
+              </Paragraph>
+
+              <div className="border-t border-neutral-200 pt-4 text-sm leading-relaxed text-secondary">
+                <p className="mb-1 font-medium text-primary">Current focus</p>
+                <p>{focus}</p>
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
 
  {/* Experience */}

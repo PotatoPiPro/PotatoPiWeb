@@ -1,19 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Heading } from "@/components/Heading";
+import { getPosts } from "@/lib/posts";
 
-const posts = [
-  {
-    title: "Hello World!",
-    date: "2026 .10 .04",
-    description:
-      "First blog of mine, and Welcome to my website! ",
-    image: "/images/Hi.png",
-    href: "/posts/Hello-World",
-  },
-];
+export default function Home({ tag }: { tag?: string }) {
+  const posts = getPosts().filter((post) => !tag || post.tags.includes(tag));
 
-export default function Home() {
   return (
     <div className="max-w-4xl">
       <span className="text-4xl">🌏</span>
@@ -22,11 +14,19 @@ export default function Home() {
         Home
       </Heading>
 
+      {tag && (
+        <div className="mb-4 flex items-center justify-between gap-4 text-sm text-secondary">
+          <p>Posts tagged <span className="font-medium text-primary">{tag}</span></p>
+          <Link href="/" className="text-sky-700 hover:underline">Show all posts</Link>
+        </div>
+      )}
+
       <div className="mt-8 space-y-8">
+        {posts.length === 0 && <p className="text-sm text-secondary">No posts found.</p>}
         {posts.map((post) => (
           <Link
-                key={post.title}
-                href={post.href}
+                key={post.slug}
+                href={`/posts/${post.slug}`}
                 className="group block"
 >
             <article
@@ -56,7 +56,7 @@ export default function Home() {
               {/* 文字 */}
               <div className="flex flex-col justify-center">
                 <p className="text-secondary text-xs">
-                  {post.date}
+                  {post.date.split("-").join(" .")}
                 </p>
 
                 <h2 className="mt-2 text-xl font-bold text-primary group-hover:text-blue-600 transition">

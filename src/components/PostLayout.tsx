@@ -1,10 +1,18 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { Source_Sans_3 } from "next/font/google";
 import { IconChevronRight, IconClock } from "@tabler/icons-react";
 import { formatDate } from "../../lib/formatDate";
 import type { Post } from "@/lib/posts";
 import { PostContents } from "./PostContents";
 import { PostSearch } from "./PostSearch";
+
+const postFont = Source_Sans_3({
+  subsets: ["latin"],
+  weight: "variable",
+  display: "swap",
+  fallback: ["Noto Sans SC", "Microsoft YaHei", "PingFang SC", "sans-serif"],
+});
 
 export function PostLayout({ post, posts, children }: { post: Post; posts: Post[]; children: ReactNode }) {
   const recentlyUpdated = [...posts].sort((a, b) => (b.updated ?? b.date).localeCompare(a.updated ?? a.date)).slice(0, 5);
@@ -21,12 +29,12 @@ export function PostLayout({ post, posts, children }: { post: Post; posts: Post[
         <PostSearch key={post.slug} posts={posts} />
       </div>
 
-      <article className="grid min-w-0 gap-y-8 pt-10 sm:pt-14 xl:grid-cols-[minmax(0,1fr)_14rem] xl:gap-x-10">
+      <article className={`${postFont.className} grid min-w-0 gap-y-8 pt-10 sm:pt-14 xl:grid-cols-[minmax(0,1fr)_14rem] xl:gap-x-10`}>
         <header className="min-w-0 xl:col-start-1 xl:row-start-1">
-          <h1 className="text-3xl font-semibold tracking-tight text-neutral-900 sm:text-4xl lg:text-[2.75rem] lg:leading-tight">
+          <h1 className="text-3xl font-semibold tracking-tight text-neutral-900 sm:text-4xl lg:text-[2.375rem] lg:leading-tight">
             {post.title}
           </h1>
-          {post.subtitle && <p className="mt-4 text-lg leading-relaxed text-neutral-600 sm:text-xl">{post.subtitle}</p>}
+          {post.subtitle && <p className="mt-4 text-base leading-relaxed text-neutral-600 sm:text-lg">{post.subtitle}</p>}
 
           <div className="mt-7 flex flex-wrap items-end justify-between gap-3 border-b border-neutral-100 pb-6 text-sm text-secondary">
             <div className="space-y-1">
@@ -72,7 +80,7 @@ export function PostLayout({ post, posts, children }: { post: Post; posts: Post[
           <PostContents key={post.slug} />
         </aside>
 
-        <div id="post-content" className="prose prose-neutral max-w-none min-w-0 text-neutral-700 prose-headings:scroll-mt-8 prose-headings:font-semibold prose-headings:text-neutral-900 prose-h2:mt-10 prose-h2:mb-4 prose-h2:text-2xl prose-h3:text-xl prose-p:leading-[1.85] prose-a:text-sky-700 prose-strong:text-neutral-900 prose-blockquote:border-sky-300 prose-pre:overflow-x-auto prose-img:rounded-xl prose-table:block prose-table:overflow-x-auto sm:prose-lg xl:col-start-1 xl:row-start-2 [&>:first-child]:mt-0">
+        <div id="post-content" className="prose prose-neutral max-w-none min-w-0 text-[15px] leading-relaxed text-neutral-700 prose-headings:scroll-mt-8 prose-headings:font-semibold prose-headings:text-neutral-900 prose-h2:mt-10 prose-h2:mb-4 prose-h2:text-[1.375rem] prose-h3:text-lg prose-p:leading-[1.8] prose-a:text-sky-700 prose-strong:text-neutral-900 prose-blockquote:border-sky-300 prose-pre:overflow-x-auto prose-img:rounded-xl prose-table:block prose-table:overflow-x-auto sm:text-base xl:col-start-1 xl:row-start-2 [&>:first-child]:mt-0">
           {children}
         </div>
       </article>
